@@ -629,6 +629,7 @@
         }
 
         function calculateSleepyNow() {
+            if (!validateInputs()) return;
             let startSnooze = new Date(Date.now() + 14 * 60000);
             let wakeTimes = [1, 2, 3, 4, 5, 6].map(c => {
                 let wakeTime = new Date(startSnooze.getTime() + (c * 90) * 60000);
