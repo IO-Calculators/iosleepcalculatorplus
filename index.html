@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="description" content="Want to wake up in a good shape? Find out the perfect bedtime or wake up time to rise feeling refreshed and energized.." />
     <link rel="canonical" href="https://iosleepcalculatorplus.com/" />
-    <title>IO Calculators - Sleep Calculator Plus</title>
+    <title>IO Calculators - Sleep Calculator</title>
 
     <style>
         body, html, div, span, h1, h2, h3, p, ol, ul, li, form, label, select, button {
@@ -454,6 +454,9 @@
 
         <!-- VIEW 2: RESULTS PANEL -->
         <div id="results-view" class="page-view">
+            <div id="headline-container">
+                <h2 class="prompt-text">What time should I go to bed?</h2>
+            </div>
             <h2 id="results-headline" class="prompt-text">You should go to bed at one of the following times:</h2>
             <div id="generated-times" class="results-list"></div>
             <div id="conditional-bottom-content"></div>
@@ -543,6 +546,8 @@
         const resultsHeadline = document.getElementById('results-headline');
         const conditionalBottomContent = document.getElementById('conditional-bottom-content');
 
+        let currentActiveView = 'home';
+
         function runClockEngine() {
             const now = new Date();
             const secs = now.getSeconds();
@@ -571,14 +576,45 @@
             return !hasError;
         }
 
-        function resetToHome() {
+        function navigateTo(viewName, pushState = true) {
+            currentActiveView = viewName;
+            homeView.classList.remove('active-view');
+            resultsView.classList.remove('active-view');
+
+            if (viewName === 'results') {
+                resultsView.classList.add('active-view');
+                if (pushState) history.pushState({ view: 'results' }, '');
+            } else {
+                homeView.classList.add('active-view');
+                if (pushState) history.pushState({ view: 'home' }, '');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('popstate', function(event) {
+            if (currentActiveView === 'results') {
+                resetToHome(false);
+                return;
+            }
+            if (event.state && event.state.view === 'results') {
+                resultsView.classList.add('active-view');
+                homeView.classList.remove('active-view');
+                currentActiveView = 'results';
+            } else {
+                homeView.classList.add('active-view');
+                resultsView.classList.remove('active-view');
+                currentActiveView = 'home';
+            }
+        });
+
+        history.replaceState({ view: 'home' }, '');
+
+        function resetToHome(pushState = true) {
             clearErrors();
             wakeHourSelect.value = "Hour";
             wakeMinuteSelect.value = "Min";
             wakeAmPmSelect.value = "AM";
-            resultsView.classList.remove('active-view');
-            homeView.classList.add('active-view');
-            window.scrollTo(0, 0);
+            navigateTo('home', pushState);
         }
 
         function createTimeRowMarkup(hours, minutes, showOrWord) {
@@ -623,13 +659,10 @@
                     '<li>For the best chance of waking up refreshed, aim to wake at the end of a complete sleep cycle rather than in the middle of one.</li>' +
                 '</ul>';
 
-            homeView.classList.remove('active-view');
-            resultsView.classList.add('active-view');
-            window.scrollTo(0, 0);
+            navigateTo('results');
         }
 
         function calculateSleepyNow() {
-            if (!validateInputs()) return;
             let startSnooze = new Date(Date.now() + 14 * 60000);
             let wakeTimes = [1, 2, 3, 4, 5, 6].map(c => {
                 let wakeTime = new Date(startSnooze.getTime() + (c * 90) * 60000);
@@ -655,9 +688,7 @@
                     '<li>If possible, choose one of the later wake-up times to allow your body to complete <strong>five or six full sleep cycles</strong>, which is generally recommended for most adults.</li>' +
                 '</ul>';
 
-            homeView.classList.remove('active-view');
-            resultsView.classList.add('active-view');
-            window.scrollTo(0, 0);
+            navigateTo('results');
         }
 
         function updateTabTitle() {
