@@ -29,9 +29,10 @@
         }
 
         .container {
-            max-width: 100%;
-            padding-left: 45px;
-            padding-right: 45px;
+            max-width: 900px;
+            width: 100%;
+            padding-left: 18px;
+            padding-right: 18px;
             margin: 0 auto;
         }
 
@@ -324,6 +325,13 @@
             font-size: clamp(1.2em, 5vw, 1.8em) !important;
             flex-shrink: 0 !important;
         }
+
+        @media (max-width: 480px) {
+            .container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
     </style>
 
     <script type="text/javascript">
@@ -484,35 +492,35 @@
             <div class="seo-article">
                 <details>
                     <summary><h3><strong>What Time Should I Go to Bed? (Mastering Wake-Up Time Planning)</strong></h3></summary>
-                    <p>Plan your bedtime around 90-minute cycles and a 14-minute fall-asleep buffer so you wake up between phases. <a href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
+                    <p>Plan your bedtime around 90-minute cycles and a 14-minute fall-asleep buffer so you wake up between phases. <a class="article-link" href="/how-to-find-ideal-bedtime.html">Read full guide</a></p>
                 </details>
             </div>
 
             <div class="seo-article">
                 <details>
                     <summary><h3><strong>I'm Sleepy Right Now: When Should I Set My Alarm? (Instant Rest Optimization)</strong></h3></summary>
-                    <p>Calculate forward from right now plus a 14-minute onset window to target 5–6 complete sleep cycles. <a href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
+                    <p>Calculate forward from right now plus a 14-minute onset window to target 5–6 complete sleep cycles. <a class="article-link" href="/how-to-determine-wake-up-time.html">Read full guide</a></p>
                 </details>
             </div>
 
             <div class="seo-article">
                 <details>
                     <summary><h3><strong>Important Event Tomorrow? 5 Gentle Ways to Prepare for a Great Night's Sleep</strong></h3></summary>
-                    <p>Use stimulus control, dim screens, watch caffeine/alcohol, keep your room cool, and drop bedtime pressure. <a href="/sleep-well-tips.html">Read full guide</a></p>
+                    <p>Use stimulus control, dim screens, watch caffeine/alcohol, keep your room cool, and drop bedtime pressure. <a class="article-link" href="/sleep-well-tips.html">Read full guide</a></p>
                 </details>
             </div>
 
             <div class="seo-article">
                 <details>
                     <summary><h3 id="sleep-cycles-guide"><strong>How Sleep Cycles Actually Work: A Simple Breakdown</strong></h3></summary>
-                    <p>Each night cycles through N1, N2, N3 (deep sleep), and REM stages; waking at a boundary lowers grogginess. <a href="/how-sleep-cycles-work.html">Read full guide</a></p>
+                    <p>Each night cycles through N1, N2, N3 (deep sleep), and REM stages; waking at a boundary lowers grogginess. <a class="article-link" href="/how-sleep-cycles-work.html">Read full guide</a></p>
                 </details>
             </div>
 
             <div class="seo-article">
                 <details>
                     <summary><h3><strong>How IO Calculators Works: Understanding the Logic</strong></h3></summary>
-                    <p>See how 90-minute cycle intervals and fall-asleep buffers produce multiple bedtime or alarm options. <a href="/understanding-how-io-calculators-works.html">Read full guide</a></p>
+                    <p>See how 90-minute cycle intervals and fall-asleep buffers produce multiple bedtime or alarm options. <a class="article-link" href="/understanding-how-io-calculators-works.html">Read full guide</a></p>
                 </details>
             </div>
         </div>
@@ -547,6 +555,13 @@
         const conditionalBottomContent = document.getElementById('conditional-bottom-content');
 
         let currentActiveView = 'home';
+
+        function closeAllArticles() {
+            document.querySelectorAll('.seo-article details').forEach(function(detail) {
+                detail.removeAttribute('open');
+                detail.open = false;
+            });
+        }
 
         function runClockEngine() {
             const now = new Date();
@@ -592,6 +607,7 @@
         }
 
         window.addEventListener('popstate', function(event) {
+            closeAllArticles();
             if (currentActiveView === 'results') {
                 resetToHome(false);
                 return;
@@ -611,6 +627,7 @@
 
         function resetToHome(pushState = true) {
             clearErrors();
+            closeAllArticles();
             wakeHourSelect.value = "Hour";
             wakeMinuteSelect.value = "Min";
             wakeAmPmSelect.value = "AM";
@@ -698,18 +715,26 @@
         }
         setInterval(updateTabTitle, 1000);
         updateTabTitle();
-    </script>
+
+        document.querySelectorAll('.seo-article a.article-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                closeAllArticles();
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', closeAllArticles);
     </script>
 
     <script>
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       window.addEventListener('pageshow', function () {
+        closeAllArticles();
         window.scrollTo(0, 0);
-        setTimeout(function () { window.scrollTo(0, 0); }, 50);
+        setTimeout(function () {
+          closeAllArticles();
+          window.scrollTo(0, 0);
+        }, 50);
       });
     </script>
-</body>
-</html>
-
 </body>
 </html>
