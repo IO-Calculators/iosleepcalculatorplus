@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="Want to wake up in a good shape? Find out the perfect bedtime or wake up time to rise feeling refreshed and energized.." />
+    <title>IO Calculators - Sleep Calculator</title>
+
+    <style>
+        body, html, div, span, h1, h2, h3, p, ol, ul, li, form, label, select, button {
+            margin: 0; padding: 0; border: 0; text-decoration: none; box-sizing: border-box;
+        }
+        .widget, .Section, #navbar, #navbar-express { display: none !important; }
+
+        html, body {
+            background-color: #0c2a54 !important;
+            color: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            text-align: center;
+            padding: 55px 0px 40px 0px;
+        }
+
+        .container {
+            max-width: 100%;
+            padding-left: 45px;
+            padding-right: 45px;
+            margin: 0 auto;
+        }
+
+        .brand-top {
+            font-size: 15pt;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 300;
+            opacity: 0.95;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .main-title {
+            font-size: 21pt;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clock-container {
+            display: inline-block;
+            position: relative;
+            width: 34px;
+            height: 34px;
+            margin-left: 5px;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+
+        .sleep-z {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 32px;
+            margin-bottom: 55px;
+            gap: 4px;
+        }
+
+        .sleep-z span {
+            color: #554fa1;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .z1 { font-size: 24pt; color: #5c55b0 !important; }
+        .z2 { font-size: 17pt; margin-bottom: 4px; opacity: 0.9; }
+        .z3 { font-size: 13pt; margin-bottom: 8px; opacity: 0.8; }
+        .z4 { font-size: 10pt; margin-bottom: 11px; opacity: 0.7; }
+
+        h2.prompt-text {
+            font-size: 23pt;
+            font-weight: 400;
+            margin-bottom: 45px;
+            line-height: 1.4;
+            color: #ffffff !important;
+            letter-spacing: 0.5px;
+        }
+
+        h3.sub-prompt {
+            font-size: 17pt;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        select {
+            background-color: #ffffff;
+            color: #4a4a4a;
+            border: 2px solid transparent;
+            padding: 14px 12px;
+            font-size: 15pt;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 31%;
+            max-width: 110px;
+            outline: none;
+            font-weight: 400;
+            text-align: center;
+            transition: all 0.2s ease;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 10 10'><path d='M1,3 L5,7 L9,3' stroke='%23666' stroke-width='1.5' fill='none'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        select.input-error {
+            border: 2px solid #ff4d4d !important;
+            color: #d60000 !important;
+            background-color: #ffe6e6 !important;
+        }
+
+        .btn {
+            background-color: #4e4999;
+            color: #ffffff;
+            border: none;
+            padding: 16px 20px;
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 310px;
+            margin: 10px auto;
+            display: block;
+            letter-spacing: 0.8px;
+        }
+
+        .or-divider {
+            font-style: italic;
+            font-size: 16pt;
+            font-family: Georgia, serif;
+            margin: 30px 0;
+            color: #ffffff;
+        }
+
+        .info-text-box {
+            margin: 60px auto 20px auto;
+            font-size: 15pt;
+            line-height: 1.5;
+            color: #ffffff !important;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .results-list {
+            margin: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .time-row {
+            font-size: 34pt;
+            font-weight: bold;
+            color: #ffffff !important;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .time-row .ampm-text {
+            font-size: 34pt;
+            font-weight: bold;
+            color: #ffffff !important;
+            margin-left: 10px;
+            text-transform: lowercase;
+        }
+
+        .time-row .or-text {
+            font-size: 20pt;
+            font-style: italic;
+            font-weight: normal;
+            font-family: Georgia, serif;
+            color: #ffffff !important;
+            margin-left: 14px;
+        }
+
+        .remember-heading {
+            font-size: 18pt;
+            font-weight: bold;
+            margin-top: 50px;
+            margin-bottom: 25px;
+        }
+
+        .remember-list {
+            text-align: left;
+            margin: 25px auto 50px auto;
+            font-size: 12pt;
+            line-height: 1.65;
+            color: #ffffff;
+            list-style-type: disc !important;
+            padding-left: 20px;
+        }
+
+        .remember-list li {
+            margin-bottom: 22px;
+            padding-left: 5px;
+        }
+
+        .findout-note-text {
+            font-size: 15pt;
+            line-height: 1.5;
+            color: #ffffff;
+            max-width: 320px;
+            margin: 45px auto 45px auto;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        /* Privacy Policy Layout definitions */
+        .legal-header-main {
+            font-size: 23pt;
+            font-weight: bold;
+            color: #ffffff !important;
+            margin-bottom: 35px;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .legal-header-sub {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #ffffff !important;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .legal-paragraph {
+            font-size: 13.5pt;
+            line-height: 1.65;
+            color: #ffffff !important;
+            text-align: left;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        .legal-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 35px 0;
+            text-align: left;
+        }
+
+        .legal-list-item {
+            font-size: 13.5pt;
+            line-height: 1.65;
+            color: #ffffff !important;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .legal-google-link {
+            color: #ffffff !important;
+            text-decoration: underline !important;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .legal-address-block {
+            font-size: 13pt;
+            line-height: 1.6;
+            color: #ffffff !important;
+            text-align: center;
+            margin: 50px auto 40px auto;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .share-outer-container {
+            margin-top: 40px;
+        }
+
+        .share-title {
+            font-size: 13pt;
+            color: #8da4c4;
+            margin-bottom: 25px;
+        }
+
+        .share-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .share-icons a svg {
+            width: 34px;
+            height: 34px;
+            fill: #ffffff;
+        }
+
+        .footer-credit-line {
+            font-size: 11.5pt;
+            color: #8da4c4;
+            white-space: nowrap;
+            margin-bottom: 4px;
+            font-weight: 300;
+        }
+
+        .footer-brand-sub {
+            font-size: 12.5pt;
+            font-weight: bold;
+            color: #8da4c4;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .policy-trigger {
+            font-size: 12pt;
+            color: #8da4c4;
+            text-decoration: underline;
+            display: inline-block;
+            margin-bottom: 55px;
+            cursor: pointer;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .brand-bottom-thin {
+            font-size: 25pt;
+            font-weight: 300;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            opacity: 0.95;
+        }
+
+        .page-view {
+            display: none;
+        }
+
+        .active-view {
+            display: block;
+        }
+
+        .seo-article {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 0 15px;
+            text-align: left;
+        }
+
+        .seo-article h2 {
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .seo-article h3 {
+            font-size: 1.45rem;
+            color: #e9dba5;
+            margin: 28px 0 15px;
+            font-weight: 600;
+        }
+
+        .seo-article p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #f4f4f4;
+            margin-bottom: 20px;
+        }
+
+        .seo-article ul {
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .seo-article li {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+
+        summary {
+            cursor: pointer !important;
+            text-decoration: underline !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            width: 100% !important;
+            list-style: none !important;
+            padding: 10px 0 !important;
+        }
+        summary::-webkit-details-marker { display: none !important; }
+
+        summary h3 {
+            margin: 0 !important;
+            font-size: clamp(16px, 4vw, 24px) !important;
+            line-height: 1.3 !important;
+            display: inline-block !important;
+            width: 85% !important;
+        }
+
+        summary::after {
+            content: "→" !important;
+            font-size: clamp(1.2em, 5vw, 1.8em) !important;
+            flex-shrink: 0 !important;
+        }
+    </style>
+
+    <script type="text/javascript">
+    (function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 64; canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        let timeOffset = 0;
+
+        async function syncTime() {
+            try {
+                const response = await fetch('https://worldtimeapi.org/api/ip');
+                const data = await response.json();
+                const serverTime = new Date(data.datetime).getTime();
+                const localTime = Date.now();
+                timeOffset = serverTime - localTime;
+            } catch (e) {
+                console.log("Internet time failed, using device time.");
+            }
+        }
+        syncTime();
+
+        function drawClock() {
+            const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const faceColor = isDarkMode ? '#f0f0f0' : '#2c2c2c';
+            const borderColor = isDarkMode ? '#888888' : '#a6a6a6';
+            const handColor = isDarkMode ? '#222222' : '#ffffff';
+
+            const now = new Date(Date.now() + timeOffset);
+            const hrs = now.getHours();
+            const min = now.getMinutes();
+            const sec = now.getSeconds();
+
+            ctx.clearRect(0, 0, 64, 64);
+
+            ctx.beginPath();
+            ctx.arc(32, 32, 30, 0, 2 * Math.PI);
+            ctx.fillStyle = faceColor; ctx.fill();
+            ctx.strokeStyle = borderColor; ctx.lineWidth = 3; ctx.stroke();
+
+            ctx.fillStyle = isDarkMode ? '#444444' : '#d1d1d1';
+            for (let i = 0; i < 12; i++) {
+                const angle = (i * 30) * Math.PI / 180;
+                const x = 32 + Math.cos(angle) * 24;
+                const y = 32 + Math.sin(angle) * 24;
+                ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 2 * Math.PI); ctx.fill();
+            }
+
+            function drawHand(angle, length, width, color) {
+                const rad = (angle - 90) * Math.PI / 180;
+                ctx.beginPath(); ctx.lineWidth = width; ctx.lineCap = 'round';
+                ctx.strokeStyle = color; ctx.moveTo(32, 32);
+                ctx.lineTo(32 + Math.cos(rad) * length, 32 + Math.sin(rad) * length);
+                ctx.stroke();
+            }
+
+            drawHand((hrs % 12) * 30 + min / 2, 16, 4, handColor);
+            drawHand(min * 6, 23, 3, handColor);
+            drawHand(sec * 6, 26, 1.5, '#ff0000');
+
+            ctx.beginPath(); ctx.arc(32, 32, 2.5, 0, 2 * Math.PI);
+            ctx.fillStyle = borderColor; ctx.fill();
+
+            updateFavicon(canvas.toDataURL('image/png'));
+        }
+
+        function updateFavicon(src) {
+            let links = document.querySelectorAll("link[rel*='icon']");
+            if (links.length > 0) {
+                links.forEach(el => el.href = src);
+            } else {
+                let link = document.createElement('link');
+                link.rel = 'shortcut icon'; link.href = src;
+                document.head.appendChild(link);
+            }
+        }
+
+        setInterval(drawClock, 1000);
+        drawClock();
+    })();
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-bottom-thin" style="letter-spacing: 5px; font-family: sans-serif; font-size: 20px; text-transform: uppercase; margin-top: 10px;">
+            IO CALCULATORS
+        </div>
+
+        <div class="main-title">
+            SLEEP CALCULAT<div class="clock-container"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="44" stroke="white" stroke-width="7" fill="none" /><g fill="white"><circle cx="50" cy="14" r="3.5" /><circle cx="68" cy="19" r="3.5" /><circle cx="81" cy="32" r="3.5" /><circle cx="86" cy="50" r="3.5" /><circle cx="81" cy="68" r="3.5" /><circle cx="68" cy="81" r="3.5" /><circle cx="50" cy="86" r="3.5" /><circle cx="32" cy="81" r="3.5" /><circle cx="19" cy="68" r="3.5" /><circle cx="14" cy="50" r="3.5" /><circle cx="19" cy="32" r="3.5" /><circle cx="32" cy="19" r="3.5" /></g><line id="hr-hand" x1="50" y1="50" x2="50" y2="28" stroke="white" stroke-width="7" stroke-linecap="round" transform-origin="50 50" /><line id="min-hand" x1="50" y1="50" x2="50" y2="20" stroke="white" stroke-width="5" stroke-linecap="round" transform-origin="50 50" /><line id="sec-hand" x1="50" y1="50" x2="50" y2="15" stroke="#ff3b30" stroke-width="4.5" stroke-linecap="round" transform-origin="50 50" /></svg></div>R
+        </div>
+
+        <div class="sleep-z">
+            <span class="z1">Z</span><span class="z2">z</span><span class="z3">z</span><span class="z4">z</span>
+        </div>
+
+        <!-- ================= VIEW 1: HOME PANEL ================= -->
+        <div id="home-view" class="page-view active-view">
+            <h2 class="prompt-text">What time should I go to bed?</h2>
+            <h3 class="sub-prompt">I need to wake up at...</h3>
+
+            <div class="input-group">
+                <select id="wake-hour" onchange="clearErrors()">
+                    <option value="Hour">Hour</option>
+                    <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                    <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                    <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                    <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                </select>
+
+                <select id="wake-minute" onchange="clearErrors()">
+                    <option value="Min">Min</option>
+                    <option value="00">00</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option><option value="32">32</option><option value="33">33</option><option value="34">34</option><option value="35">35</option><option value="36">36</option><option value="37">37</option><option value="38">38</option><option value="39">39</option><option value="40">40</option><option value="41">41</option><option value="42">42</option><option value="43">43</option><option value="44">44</option><option value="45">45</option><option value="46">46</option><option value="47">47</option><option value="48">48</option><option value="49">49</option><option value="50">50</option><option value="51">51</option><option value="52">52</option><option value="53">53</option><option value="54">54</option><option value="55">55</option><option value="56">56</option><option value="57">57</option><option value="58">58</option><option value="59">59</option>
+                </select>
+
+                <select id="wake-ampm">
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="calculateBedtime()">WHEN SHOULD I GO TO BED?</button>
+
+            <div class="or-divider">or</div>
+
+            <h3 class="sub-prompt">I'm sleepy right now, so my alarm should be set for...</h3>
+            <button class="btn" onclick="calculateSleepyNow()">CLICK TO FIND OUT</button>
+
+            <div class="info-text-box">
+                Getting a good night's sleep is about more than simply going to bed early – it's about waking up at the right time too.<br /><br />
+                Want to wake up in a good shape? Find out the perfect bedtime or wake up time to rise feeling refreshed and energized.<br /><br />
+                Using a formula based on the body's natural rhythms, the Sleep Calculator will work out the best time for you to rise or go to sleep.<br /><br />
+                And that means you can look forward to feeling fresh and alert ... every morning.
+            </div>
+        </div>
+
+        <!-- ================= VIEW 2: RESULTS PANEL ================= -->
+        <div id="results-view" class="page-view">
+            <div id="headline-container">
+                <h2 class="prompt-text">What time should I go to bed?</h2>
+            </div>
+
+            <h2 id="results-headline" class="prompt-text">You should go to bed at one of the following times:</h2>
+            <div id="generated-times" class="results-list"></div>
+
+            <div id="conditional-bottom-content"></div>
+
+            <button class="btn" onclick="resetToHome()">CALCULATE AGAIN</button>
+        </div>
+
+        <!-- ================= VIEW 3: PRIVACY PANEL ================= -->
+        <div id="privacy-view" class="page-view">
+            <h2 class="legal-header-main">Terms and Privacy Policy</h2>
+
+            <p class="legal-paragraph">This agreement describes the conditions and rules under which io Calculators ("our company", "we") offers you its services at ioCalculators.com .</p>
+
+            <p class="legal-paragraph">This agreement will be governed by the laws of the Islamic Republic , without reference to conflict of laws principles. You agree that any litigation relating to this agreement may only be brought in, and shall be subject to the jurisdiction of, any Court of the Islamic Republic.</p>
+
+            <h3 class="legal-header-sub">Terms</h3>
+
+            <p class="legal-paragraph">By using the services of ioCalculators.com , you agree to observe all of the following conditions and rules:</p>
+
+            <ul class="legal-list">
+                <li class="legal-list-item">1. Use of the ioCalculators.com service is at your own risk.</li>
+                <li class="legal-list-item">2. You bear full responsibility for any data transmitted to ioCalculators.com servers.</li>
+                <li class="legal-list-item">3. You agree not to use the ioCalculators.com service to upload any illegal materials.</li>
+                <li class="legal-list-item">4. You agree not to integrate the ioCalculators.com service into your own or 3rd party applications.</li>
+                <li class="legal-list-item">5. You may use the ioCalculators.com service for any purpose, personal or commercial.</li>
+                <li class="legal-list-item">6. We reserves the right to change or cease any of services at ioCalculators.com at any time.</li>
+                <li class="legal-list-item">7. We reserves the right to change the terms of this agreement without notice.</li>
+                <li class="legal-list-item">8. The ioCalculators.com service does not provide any guarantees.</li>
+            </ul>
+
+            <h3 class="legal-header-sub">Privacy</h3>
+
+            <ul class="legal-list">
+                <li class="legal-list-item">9. In order to improve the quality of the ioCalculators.com service, we may save and analyze the metadata of your requests.</li>
+                <li class="legal-list-item">10. Google collects data and uses cookies for ad personalization and measurement for this site. <a class="legal-google-link" href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Learn how Google collects and uses data.</a> You can turn off ad personalization at any time in your Google account settings. Also, we use cookies for statistical purposes. By using this site, you consent to our use of cookies.</li>
+            </ul>
+
+            <h3 class="legal-header-sub">Disclaimer</h3>
+            <ul class="legal-list">
+                <li class="legal-list-item">The tools provided on IO Calculators, including the Sleep Calculator, are for informational and educational purposes only. While we strive to ensure the accuracy of our calculations, they are based on general algorithms and scientific patterns. These results should not be considered as professional medical advice, diagnosis, or treatment. Please consult with a healthcare professional for any health-related concerns regarding your sleep patterns. IO Calculators is not responsible for any actions taken based on the information provided by our tools.</li>
+            </ul>
+
+            <h3 class="legal-header-sub">About Us</h3>
+            <ul class="legal-list">
+                <li class="legal-list-item">Welcome to IO Calculators, your go-to destination for fast, reliable, and user-friendly online tools. We understand that in today’s fast-paced world, time and accuracy are everything. That is why we are dedicated to building simple, efficient calculators designed to simplify your daily decisions. Our flagship tool, the "Sleep Calculator," helps you optimize your sleep cycles so you can wake up feeling refreshed and productive. We believe that technology should be accessible and helpful to everyone. Thank you for choosing IO Calculators to help you manage your time better.</li>
+            </ul>
+
+            <h3 class="legal-header-sub">Contact Us</h3>
+            <ul class="legal-list">
+                <li class="legal-list-item">We love hearing from our users! Whether you have feedback, suggestions for new calculators, or need support with any of our tools, we are here to help.</li>
+                <li style="white-space: nowrap;">
+                    <strong>Email&nbsp;&nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;<a href="mailto:iocalculators@gmail.com" style="color: inherit;">iocalculators@gmail.com</a></strong>
+                </li>
+                <li class="legal-list-item">Response Time : We usually respond within 24–48 hours.</li>
+                <li class="legal-list-item">Feel free to reach out to us at any time</li>
+                <li class="legal-list-item">Your feedback helps us to improve IO Calculators for everyone.</li>
+            </ul>
+
+            <div class="legal-address-block">
+                IO Calculators<br />
+                MA. Jinnah Road<br />
+                QUETTA, GPO-87300<br />
+                ISLAMIC REPUBLIC
+            </div>
+        </div>
+
+        <!-- PERSISTENT SHARING CONTROLS -->
+        <div id="footer-share-block" class="share-outer-container">
+            <h3 class="legal-header-sub">share this</h3>
+
+            <div class="share-icons">
+                <a id="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https://iosleepcalculator.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.8z"/></svg></a>
+                <a id="share-tw" href="https://twitter.com/intent/tweet?url=https://iosleepcalculator.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M24 4.56c-.89.39-1.85.66-2.86.78 1.03-.62 1.82-1.6 2.2-2.77-.96.57-2.03.98-3.17 1.21-.91-.97-2.22-1.58-3.66-1.58-2.77 0-5.02 2.25-5.02 5.02 0 .39.05.78.13 1.15-4.17-.21-7.87-2.21-10.35-5.25-.43.74-.68 1.6-.68 2.52 0 1.74.89 3.28 2.24 4.18-.83-.03-1.61-.25-2.29-.63v.06c0 2.43 1.73 4.46 4.02 4.92-.42.11-.87.18-1.33.18-.33 0-.65-.03-.96-.09.64 2 2.5 3.46 4.7 3.5-1.72 1.35-3.89 2.15-6.26 2.15-.4 0-.8-.02-1.2-.07 2.23 1.43 4.88 2.27 7.72 2.27 9.26 0 14.33-7.67 14.33-14.33 0-.22 0-.44-.01-.66.98-.7 1.84-1.59 2.51-2.6z"/></svg></a>
+                <a id="share-wa" href="https://wa.me/?text=Check%20this%20out:%20https://iosleepcalculator.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.411 0 11.973 0c3.178.001 6.165 1.24 8.413 3.488 2.248 2.248 3.486 5.236 3.486 8.414 0 6.622-5.352 11.971-11.914 11.971-2.007-.002-3.98-.51-5.733-1.477L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.634-1.023-5.11-2.884-6.973C16.53 1.912 14.053.885 11.422.885c-5.44 0-9.863 4.42-9.867 9.86-.001 1.736.463 3.43 1.345 4.927l-.997 3.641 3.744-.982zm11.191-7.072c-.3-.149-1.772-.874-2.045-.973-.273-.099-.471-.148-.67.15-.197.297-.767.973-.94 1.171-.173.199-.347.223-.647.074-.3-.149-1.265-.466-2.41-1.487-.893-.797-1.496-1.782-1.671-2.08-.174-.298-.018-.46.13-.608.134-.133.3-.347.449-.521.15-.173.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.199 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.772-.724 2.02-1.421.247-.697.247-1.291.173-1.42-.073-.13-.272-.208-.572-.357z"/></svg></a>
+            </div>
+
+            <h2>
+                <a href="https://iosleepcalculator.com" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline !important;">
+                    <strong>IO Sleep Calculator </strong>
+                </a>
+            </h2>
+
+            <h3><strong>How does it work ?</strong></h3>
+
+            <div class="seo-article">
+                <details>
+                    <summary><h3><strong>What Time Should I Go to Bed? (Mastering Wake-Up Time Planning)</strong></h3></summary>
+                    <strong>Introduction: Why Quality Sleep Matters</strong>
+                    <p> • In today's fast-paced world, getting a good night's rest is often treated as a luxury rather than a necessity. However, waking up exhausted can ruin your entire day, affect your productivity, and drain your energy. Many people believe that sleeping for 8 hours straight is the only magic number, but sleep science tells us something entirely different. It is not just about the quantity of sleep, but the quality and the alignment of your natural sleep cycles.</p>
+                    <p>This is where IO Sleep Calculator Plus comes in. Designed with user experience and precision in mind, this tool helps you take the guesswork out of your bedtime schedule. Whether you need to wake up for an early morning shift, a flight, or an important exam, this guide will show you how to use our tool effectively to wake up feeling refreshed every single time.</p>
+
+                    <h3><strong>How to Use the Wake-Up Calculator</strong></h3>
+                    <p>Using the IO Sleep Calculator Plus home screen is straightforward and user-friendly. If you already know the exact time you need to get out of bed, follow these simple steps:</p>
+                    <p> 1 • Locate the Main Input Section: When you open the website, look at the top section titled "What time should I go to bed?" followed by the prompt "I need to wake up at..."</p>
+                    <p> 2 • Set Your Target Time: You will see three interactive dropdown menus: Hour, Min (minutes), and an AM/PM selector.</p>
+                    <p> 3 • Input Your Desired Time (Example Guide): Suppose you need to wake up early in the morning at 1:00 AM. You will simply tap the Hour menu and select 1, set the Min menu to 00, and ensure the AM/PM selector is set to AM.</p>
+                    <p> 4 • Calculate Your Bedtime: Once your time is properly selected, tap the purple button that reads "WHEN SHOULD I GO TO BED?"</p>
+                    <p> 5 • Review Your Recommended Bedtimes: The calculator will immediately generate multiple sleep schedules for you (for instance, showing options like 3:46 pm, 5:16 pm, 6:46 pm, or 8:16 pm depending on the cycles you choose). These choices ensure you complete full sleep cycles.</p>
+
+                    <strong>Understanding the Results and the Science of Sleep Cycles</strong>
+                    <p> • When you look at your results screen, you will notice several specific recommendations and guidelines built into IO Sleep Calculator Plus:</p>
+                    <p> • The 14-Minute Falling Asleep Buffer: Most people do not fall asleep the exact second their head hits the pillow. Our calculator assumes it takes the average person about 14 minutes to fall asleep, and this buffer is automatically factored into your bedtime calculations.</p>
+                    <p> • The 90-Minute Sleep Cycle Rule: Human sleep operates in cycles consisting of light sleep, deep sleep, and REM sleep. Each complete cycle lasts roughly 90 minutes.</p>
+                    <p> • Avoiding Morning Grogginess: Waking up in the middle of a deep sleep cycle leaves you feeling grumpy and tired. Rising in between phases ensures you start your day with a smile. Aiming for the end of a complete cycle gives you the best chance of waking up refreshed.</p>
+
+                    <strong>How to Reset and Calculate Again</strong>
+                    <p> • If you want to check a different wake-up time, navigating back is completely seamless:</p>
+                    <p> • Scroll down to the very bottom of the results screen.</p>
+                    <p> • Locate and tap the "CALCULATE AGAIN" button.</p>
+                    <p> • This action will instantly take you back to the main calculator interface, clearing your previous options so you can input a brand-new time smoothly.</p>
+
+                    <h3>Frequently Asked Questions (FAQs)</h3>
+                    <h3>1: Why does the calculator give me multiple bedtimes to choose from?</h3>
+                    <p>A: Sleep occurs in 90-minute blocks. Depending on whether you want to sleep for 5 or 6 full cycles, the calculator provides multiple options so you can select the one that best fits your daily routine.</p>
+                    <h3>2: What happens if my alarm goes off during a sleep cycle?</h3>
+                    <p>A: If you are jolted awake from deep sleep or mid-cycle, you experience "sleep inertia," which causes that heavy, groggy feeling. Waking up at the end of a cycle avoids this issue.</p>
+                    <h3>3: Is it accurate for everyone?</h3>
+                    <p>A: While individual biological differences exist, the 90-minute cycle and 14-minute falling asleep window represent scientifically backed averages that work effectively for the vast majority of adults.</p>
+
+                    <strong>IO Sleep Calculator Plus — Your ultimate partner for smarter rest and brighter mornings.</strong>
+                </details>
+            </div>
+
+            <div class="seo-article">
+                <details>
+                    <summary><h3><strong>I'm Sleepy Right Now: When Should I Set My Alarm? (Instant Rest Optimization)</strong></h3></summary>
+                    <strong>Introduction: Managing Sudden Fatigue</strong>
+                    <p> • We have all experienced those nights—it is getting late, exhaustion hits you out of nowhere, and you realize you need to go to sleep immediately. Instead of guessing how many hours you will get or risking waking up in the middle of a heavy sleep phase, you need an instant, reliable solution.</p>
+                    <p> • The IO Sleep Calculator Plus features a dedicated instant-action tool designed precisely for moments when you are tired right now and want to figure out your morning alarm without doing any mental math. This comprehensive guide explains how to use this feature, what your results mean, and how to navigate the platform effortlessly.</p>
+
+                    <h3>How to Use the "I'm Sleepy Right Now" Feature</h3>
+                    <p> • When fatigue takes over and you want a quick calculation based on your exact current moment, follow these easy steps:</p>
+                    <p> 1 • Scroll Down to the Instant Section: On the home page of IO Sleep Calculator Plus, scroll past the manual time input fields until you see the section labeled: "I'm sleepy right now, so my alarm should be set for..."</p>
+                    <p> 2 • Trigger the Instant Finder: Tap the purple button directly below that text, which says "CLICK TO FIND OUT".</p>
+                    <p> 3 • Read Your Alarm Recommendations: The tool will instantly generate a series of precise times to set your alarm (for example, showing options like 8:25 pm, 9:55 pm, 11:25 pm, 12:55 am, 2:25 am, or 3:55 am based on when you fall asleep).</p>
+                    <p> 4 • Choose Your Wake-Up Target: Select an alarm time that allows your body to complete multiple full 90-minute cycles.</p>
+
+                    <strong>Navigating Back and Recalculating Your Time</strong>
+                    <p>User experience is our top priority, ensuring you never feel stuck on any page:</p>
+                    <p> • Scrolling to the Bottom: Once you review your instant alarm options, scroll down past the helpful sleep tips on the results screen.</p>
+                    <p><strong>Hitting "Calculate Again":</strong> Tap the <strong>"CALCULATE AGAIN"</strong> button located near the bottom of the page.</p>
+                    <p><strong>Returning to Home:</strong> This button safely transitions you back to the main calculator screen, allowing you to re-evaluate your sleep schedule or test out manual times whenever needed.</p>
+
+                    <strong>Deep Dive into Sleep Science Tips Provided on Your Results Screen</strong>
+                    <p>When using the instant feature, the results page provides essential educational reminders to maximize your sleep quality:</p>
+                    <p> • Complete Your Cycles: If you wake up at one of the suggested alarm times, you will rise smoothly in between 90-minute sleep cycles, feeling significantly more refreshed.</p>
+                    <p> • The 14-Minute Onset Window: The calculator factors in the standard 14 minutes it takes the average human body to transition from wakefulness to initial sleep before the first cycle officially begins.</p>
+                    <p> • Targeting 5 to 6 Cycles: For optimal adult health, try to choose a later wake-up alarm that gives your body enough time to complete five or six full sleep cycles.</p>
+
+                    <h3>Frequently Asked Questions (FAQs)</h3>
+                    <h3>1: What should I do if I need to wake up earlier than the suggested times?</h3>
+                    <p>A: If your schedule forces you to cut a cycle short, you can use the manual input tool at the top of the website to test a specific custom wake-up hour.</p>
+                    <h3>2: Does the "I'm Sleepy Right Now" tool account for my immediate sleep onset?</h3>
+                    <p>A: Yes, it automatically includes the standard 14-minute buffer required to fall asleep so your alarm goes off at the exact boundary of a completed sleep cycle.</p>
+                    <h3>3: How do I go back to the main options after viewing my alarm times?</h3>
+                    <p>A: Simply scroll to the bottom of the results page and click the "CALCULATE AGAIN" button to reset your view instantly.</p>
+
+                    <strong>Sleep smarter, wake up brighter with IO Sleep Calculator Plus.</strong>
+                </details>
+            </div>
+
+            <div class="seo-article">
+                <details>
+                    <summary><h3><strong>Important Event Tomorrow? 5 Gentle Ways to Prepare for a Great Night's Sleep</strong></h3></summary>
+                    <p>We’ve all been there: a big day is looming, and your brain decides that tonight is the perfect time to stay alert. The natural instinct is to jump into bed early and force yourself to sleep, but that often backfires. The more effort you put into "trying" to sleep, the more awake you feel.</p>
+                    <p>The truth is, the night before a big event matters far less than you think. Instead of putting pressure on yourself, try these five evidence-based, gentle strategies to help your body naturally drift off.</p>
+
+                    <h3><strong>1. Stop Forcing It: The "Reset" Rule</strong></h3>
+                    <p>If you find yourself tossing and turning for about 20 minutes, stop fighting it. Lying in bed feeling restless trains your brain to associate your bed with stress and alertness rather than rest.</p>
+                    <p><strong>The Strategy:</strong> Get up. Move to a different, dimly lit room and do something quiet—like reading a physical book—until you feel genuinely sleepy. This method, known as stimulus control in sleep therapy, is much more effective than staring at the ceiling and watching the clock.</p>
+
+                    <h3><strong>2. Dim the Lights and Ditch the Screen</strong></h3>
+                    <p>Your brain takes cues from your environment. In the hour before bed, lower your lights and put your phone in another room. Bright screen light suppresses melatonin, the hormone your body needs to feel drowsy. Furthermore, scrolling keeps your mind engaged when it should be powering down. If you use your phone as an alarm, set it and place it far enough away that you aren't tempted to pick it up.</p>
+
+                    <h3><strong>3. Be Mindful of Caffeine and Alcohol</strong></h3>
+                    <p>Caffeine can linger in your system for hours; a mid-afternoon coffee can easily impact your bedtime. It’s best to limit caffeine to the morning.</p>
+                    <p><strong>Regarding alcohol:</strong> while it might help you fall asleep faster, it ruins your sleep quality later in the night. It disrupts your REM cycles, leaving you feeling groggy instead of refreshed the next morning. A calm, sober evening is a much better investment for your big day.</p>
+
+                    <h3><strong>4. Optimize Your Sleep Environment</strong></h3>
+                    <p>Your bedroom should be your sanctuary. Keep the room slightly cool—around 18°C is often ideal for deep sleep. Use curtains or an eye mask to block out light, and consider using earplugs or a white noise machine if your environment is noisy. Controlling temperature, light, and sound is the fastest way to signal to your body that it is time to shut down.</p>
+
+                    <h3><strong>5. Release the Pressure</strong></h3>
+                    <p>The biggest barrier to sleep is the belief that you must have a perfect night. In reality, one slightly shorter night rarely ruins your performance. Your body is incredibly resilient, and your focus will likely be carried by adrenaline and preparation the next day. The anxiety about "losing sleep" is often more exhausting than the lack of sleep itself. Stick to your normal wake-up time and let your body take the lead.</p>
+
+                    <h3><strong>Pro Tip:</strong></h3>
+                    <p>You don’t need a perfect routine to have a successful morning. Pick two or three of these tips, stick to your normal wake-up time, and let yourself relax. You’ve got this. If you struggle with planning your sleep schedule, you can use a tool like IO Calculator (available on iOS and Android) to do the math for you.</p>
+
+                    <h3>Frequently Asked Questions(FAQs)</h3>
+                    <h3><strong>Should I go to bed early before a big day?</strong></h3>
+                    <p>Not necessarily. Going to bed significantly earlier than usual often results in lying awake longer, which only increases frustration. Stick to your normal bedtime unless you are genuinely sleep-deprived.</p>
+                    <h3><strong>Does one bad night affect performance?</strong></h3>
+                    <p>Usually, not as much as you fear. Your body is designed to compensate for a single rough night. While chronic sleep deprivation is a long-term issue, one night of poor sleep is rarely a dealbreaker for a big event.</p>
+                    <h3><strong>Why can't I sleep when I need to most?</strong></h3>
+                    <p>It’s usually anticipation. Your brain is excited or nervous about tomorrow and has primed itself for "high alert" mode. The secret is to lower the pressure you are putting on yourself—don't force the sleep, just allow it to come.</p>
+                </details>
+            </div>
+
+            <div class="seo-article">
+                <details>
+                    <summary><h3 id="sleep-cycles-guide"><strong>How Sleep Cycles Actually Work: A Simple Breakdown</strong></h3></summary>
+                    <p>Many people assume sleep is just a long, continuous block of downtime. In reality, your brain is highly active, moving through a recurring series of stages throughout the night. Understanding this rhythm is the key to waking up feeling refreshed instead of groggy.</p>
+
+                    <h3><strong>The Architecture of a Sleep Cycle</strong></h3>
+                    <p>A typical night consists of four to six distinct cycles. Each cycle lasts roughly 90 minutes and transitions through specific phases:</p>
+                    <p><strong>1. N1 (The Transition): </strong> This is the very brief drift from wakefulness into sleep, usually lasting only a few minutes.</p>
+                    <p><strong>2. N2 (Light Sleep): </strong>This phase makes up the largest portion of your total sleep time.</p>
+                    <p><strong>3. N3 (Deep Sleep): </strong>Often called restorative sleep, this stage is vital for physical recovery. It dominates the first half of the night.</p>
+                    <p><strong>4. REM (Rapid Eye Movement):</strong> This is the stage where most dreaming occurs. As the night progresses, your REM periods become progressively longer.</p>
+
+                    <h3><strong>Why Waking Up Feels "Easy" or "Hard"</strong></h3>
+                    <p>The secret to a great morning is timing. If you are jolted awake during the N3 (deep sleep) stage, you will likely experience significant "sleep inertia"—that heavy, groggy feeling that takes forever to shake off.</p>
+                    <p>However, if you wake up near the end of a cycle, when your sleep is naturally lighter, your brain is closer to an alert state, making the process feel much smoother and more natural. <strong>IO Calculators</strong> is designed to map out these 90-minute patterns. By suggesting wake-up times that align with the natural end of a cycle, the tool helps you avoid the mid-cycle alarm that ruins your momentum.</p>
+
+                    <h3><strong>Key Takeaways :</strong></h3>
+                    <p>While 90 minutes is a great industry-standard average, remember that biology is not a machine. Your personal cycle length can fluctuate based on stress, health, or even the time of year.</p>
+                    <p><strong>• </strong>Treat the 90-minute figure as a guide, not a strict rule.</p>
+                    <p><strong>• </strong>If an IO Calculators suggestion leaves you feeling tired, simply shift your wake-up time by one cycle (about 90 minutes) earlier or later to find your "sweet spot."</p>
+
+                    <h3><strong>Quick Questions</strong></h3>
+                    <h3><strong>• Can I control my sleep cycles?</strong></h3>
+                    <p>You cannot force your brain to finish a cycle faster, but you can improve your sleep hygiene—such as keeping your room cool and dark—to help your brain transition through these stages more efficiently.</p>
+                    <h3><strong>• Is it bad to wake up in the middle of the night?</strong></h3>
+                    <p>Not necessarily. Brief awakenings are natural. The problem arises if you can't fall back asleep or if you are forced awake by an alarm during your deepest sleep phase.</p>
+                    <h3><strong>• How long should I sleep?</strong></h3>
+                    <p>Most adults need 7–9 hours. Using IO Calculators to plan your bedtime and wake time allows you to fit in the recommended number of hours while respecting your body’s internal cycle structure.</p>
+                </details>
+            </div>
+
+            <div class="seo-article">
+                <details>
+                    <summary><h3><strong>How IO Calculators Works: Understanding the Logic</strong></h3></summary>
+                    <p>Have you ever wondered how to time your sleep so you don't wake up feeling like a zombie? Understanding your body's natural rhythms is the key. Here is a quick breakdown of how IO Calculators calculates the ideal time for you to drift off or wake up.</p>
+
+                    <h3><strong>The Gist of the Approach</strong></h3>
+                    <p><strong>IO Calculators </strong>suggests sleep and wake times that align with the natural breaks between your sleep cycles. This is the optimal window for waking up, as your brain is in its lightest state of sleep.</p>
+                    <p><strong>• The Onset Buffer:</strong> On average, it takes people about fifteen minutes to actually fall asleep. IO Calculators automatically includes this buffer in its suggestions to ensure you get the most accurate timing possible.</p>
+                    <p><strong>• Customization:</strong> If you know you fall asleep faster or slower than the average person, you can easily adjust this buffer in your settings.</p>
+                    <p><strong>• Cycle Duration:</strong> A full, restful night is typically composed of five or six complete sleep cycles, with each cycle lasting approximately ninety minutes.</p>
+                    <p><strong>• Avoiding Sleep Inertia:</strong> Being jolted awake in the middle of a deep sleep cycle often leaves you feeling tired and groggy. Waking up between cycles is a much gentler experience, allowing you to start your day feeling alert.</p>
+
+                    <h3><strong>How the Calculator Picks Your Ideal Time</strong></h3>
+                    <p>When you provide IO Calculators with your required wake-up time or your intended bedtime, the tool works in ninety-minute increments to identify moments that fall perfectly between cycles.</p>
+                    <p><strong>• Calculation Breakdown:</strong> For example, if you need to be up at 7:00 AM and you are aiming for five full cycles, IO Calculators will suggest a bedtime of 11:15 PM. This accounts for five ninety-minute cycles combined with the fifteen-minute buffer for falling asleep.</p>
+                    <p><strong>• Multiple Options:</strong> You will typically see several suggestions at once, with each option separated by one full cycle. This allows you to choose the timing that best fits your schedule.</p>
+
+                    <h3><strong>Why the Numbers Are Approximate</strong></h3>
+                    <p>It is important to remember that human biology is not a static machine. Cycle lengths can fluctuate based on factors like age, stress levels, caffeine intake, and how active your day was.</p>
+                    <p><strong>• Averages, Not Rules: </strong>These suggestions are based on useful averages rather than rigid biological rules.</p>
+                    <p><strong>• Learn More:</strong> For a deeper look at what occurs during these phases, read our guide on <a href="#sleep-cycles-guide" style="color: inherit !important; text-decoration: underline !important;">How Sleep Cycles Actually Work: A Simple Breakdown.</a></p>
+
+                    <h3><strong>Quick Questions</strong></h3>
+                    <h3><strong>• Can I customize my sleep settings?</strong></h3>
+                    <p>Yes, absolutely. Because everyone’s body is unique, IO Calculators allows you to adjust the sleep onset buffer in the settings if you find you fall asleep faster or slower than the fifteen-minute average.</p>
+                    <h3><strong>•Why do I sometimes still feel tired?</strong></h3>
+                    <p>Cycle lengths are not set in stone; they can be influenced by daily stress, caffeine intake, age, and your general activity level. If a suggestion doesn't feel right, remember that these are averages rather than rigid rules.</p>
+                    <h3><strong>• How many cycles should I aim for?</strong></h3>
+                    <p>A complete, restorative night of sleep usually consists of five or six full cycles, with each cycle lasting about ninety minutes.</p>
+                </details>
+            </div>
+        </div>
+
+        <div id="site-footer">
+            <div class="info-text-box" style="text-align:center;font-size:16px;">
+                <div style="display:inline-block;white-space:nowrap;">The Sleep Calculators is brought to you by</div>
+                <div>IO Calculators</div>
+            </div>
+
+            <div id="policy-link-container" style="margin-top:14px;">
+                <div class="policy-trigger" onclick="navigateTo('privacy')" style="color:white;cursor:pointer;text-decoration:underline;">
+                    Terms and Privacy Policy
+                </div>
+            </div>
+
+            <div class="brand-bottom-thin" style="letter-spacing:7px;font-family:sans-serif;font-size:27px;text-transform:uppercase;margin-top:10px;">
+                IO CALCULATORS
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        const wakeHourSelect = document.getElementById('wake-hour');
+        const wakeMinuteSelect = document.getElementById('wake-minute');
+        const wakeAmPmSelect = document.getElementById('wake-ampm');
+
+        const homeView = document.getElementById('home-view');
+        const resultsView = document.getElementById('results-view');
+        const privacyView = document.getElementById('privacy-view');
+        const shareBlock = document.getElementById('footer-share-block');
+        const policyLinkContainer = document.getElementById('policy-link-container');
+
+        const generatedTimesDiv = document.getElementById('generated-times');
+        const resultsHeadline = document.getElementById('results-headline');
+        const conditionalBottomContent = document.getElementById('conditional-bottom-content');
+
+        let currentActiveView = 'home';
+
+        function runClockEngine() {
+            const now = new Date();
+            const secs = now.getSeconds();
+            const mins = now.getMinutes();
+            const hrs = now.getHours();
+
+            const secDeg = (secs / 60) * 360;
+            const minDeg = ((mins / 60) * 360) + ((secs / 60) * 6);
+            const hrDeg = ((hrs % 12) / 12 * 360) + ((mins / 60) * 30);
+
+            document.getElementById('sec-hand').setAttribute('transform', `rotate(${secDeg})`);
+            document.getElementById('min-hand').setAttribute('transform', `rotate(${minDeg})`);
+            document.getElementById('hr-hand').setAttribute('transform', `rotate(${hrDeg})`);
+        }
+        setInterval(runClockEngine, 1000);
+        runClockEngine();
+
+        function updateShareLinks() {
+            let currentUrl = window.location.href;
+            let shareText = encodeURIComponent("Check out this Sleep Calculator!");
+            document.getElementById('share-fb').href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
+            document.getElementById('share-tw').href = "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + shareText;
+            document.getElementById('share-wa').href = "https://api.whatsapp.com/send?text=" + shareText + "%20" + encodeURIComponent(currentUrl);
+        }
+        updateShareLinks();
+
+        function clearErrors() {
+            wakeHourSelect.classList.remove('input-error');
+            wakeMinuteSelect.classList.remove('input-error');
+        }
+
+        function validateInputs() {
+            let hrStr = wakeHourSelect.value;
+            let minStr = wakeMinuteSelect.value;
+            let hasError = false;
+
+            if (hrStr === "Hour") {
+                wakeHourSelect.classList.add('input-error');
+                hasError = true;
+            }
+            if (minStr === "Min") {
+                wakeMinuteSelect.classList.add('input-error');
+                hasError = true;
+            }
+            return !hasError;
+        }
+
+        function navigateTo(viewName, pushState = true) {
+            currentActiveView = viewName;
+            homeView.classList.remove('active-view');
+            resultsView.classList.remove('active-view');
+            privacyView.classList.remove('active-view');
+
+            if (viewName === 'home') {
+                homeView.classList.add('active-view');
+                shareBlock.style.display = 'block';
+                policyLinkContainer.style.display = 'block';
+                if (pushState) history.pushState({ view: 'home' }, '');
+            }
+            if (viewName === 'results') {
+                resultsView.classList.add('active-view');
+                shareBlock.style.display = 'block';
+                policyLinkContainer.style.display = 'block';
+                if (pushState) history.pushState({ view: 'results' }, '');
+            }
+            if (viewName === 'privacy') {
+                privacyView.classList.add('active-view');
+                shareBlock.style.display = 'none';
+                policyLinkContainer.style.display = 'none';
+                if (pushState) history.pushState({ view: 'privacy' }, '');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener('popstate', function(event) {
+            if (currentActiveView === 'results') {
+                history.pushState({ view: 'results' }, '');
+                return;
+            }
+
+            if (event.state && event.state.view) {
+                navigateTo(event.state.view, false);
+            } else {
+                navigateTo('home', false);
+            }
+        });
+
+        history.replaceState({ view: 'home' }, '');
+
+        function resetToHome() {
+            clearErrors();
+            wakeHourSelect.value = "Hour";
+            wakeMinuteSelect.value = "Min";
+            wakeAmPmSelect.value = "AM";
+            navigateTo('home');
+        }
+
+        function createTimeRowMarkup(hours, minutes, showOrWord) {
+            let ampm = hours >= 12 ? 'pm' : 'am';
+            let displayHours = hours % 12;
+            displayHours = displayHours ? displayHours : 12;
+            let displayMinutes = minutes < 10 ? '0' + minutes : minutes;
+            let orMarkup = showOrWord ? '<span class="or-text">or</span>' : '';
+
+            return '<div class="time-row">' + displayHours + ':' + displayMinutes + '<span class="ampm-text">' + ampm + '</span>' + orMarkup + '</div>';
+        }
+
+        function calculateBedtime() {
+            if (!validateInputs()) return;
+
+            let hr = parseInt(wakeHourSelect.value);
+            let min = parseInt(wakeMinuteSelect.value);
+            let ampm = wakeAmPmSelect.value;
+
+            if (ampm === 'PM' && hr < 12) hr += 12;
+            if (ampm === 'AM' && hr === 12) hr = 0;
+
+            let wakeDate = new Date();
+            wakeDate.setHours(hr, min, 0, 0);
+
+            let sleepTimes = [];
+            let cycles = [6, 5, 4, 3];
+
+            cycles.forEach(c => {
+                let totalMinutesToSubtract = (c * 90) + 14;
+                let bedTime = new Date(wakeDate.getTime() - totalMinutesToSubtract * 60000);
+                sleepTimes.push({ h: bedTime.getHours(), m: bedTime.getMinutes() });
+            });
+
+            resultsHeadline.textContent = "You should go to bed at one of the following times:";
+
+            generatedTimesDiv.innerHTML =
+                createTimeRowMarkup(sleepTimes[0].h, sleepTimes[0].m, true) +
+                createTimeRowMarkup(sleepTimes[1].h, sleepTimes[1].m, true) +
+                createTimeRowMarkup(sleepTimes[2].h, sleepTimes[2].m, true) +
+                createTimeRowMarkup(sleepTimes[3].h, sleepTimes[3].m, false);
+
+            conditionalBottomContent.innerHTML =
+                '<div class="remember-heading">Remember:</div>' +
+                '<ul class="remember-list">' +
+                    '<li>Most people take about <strong>14 minutes </strong>to fall asleep and this is factored into your bedtime by this sleep calculator.</li>' +
+                    '<li>The Sleep Calculator works out the ideal time for you to start snoozing by counting in sleep cycles.</li>' +
+                    '<li>Each cycle lasts roughly <strong>90 minutes </strong>and you should pass through five or six of them each night.</li>' +
+                    '<li><strong>Waking up mid-cycle can leave you feeling grumpy and tired; rising in between phases will help you to start the day with a smile on your face.</strong></li>' +
+                    '<li>For the best chance of waking up refreshed, aim to wake at the end of a complete sleep cycle rather than in the middle of one.</li>' +
+                '</ul>';
+
+            navigateTo('results');
+        }
+
+        function calculateSleepyNow() {
+            if (!validateInputs()) return;
+
+            let currentTime = new Date();
+            let startSnooze = new Date(currentTime.getTime() + 14 * 60000);
+
+            let wakeTimes = [];
+            let cycles = [1, 2, 3, 4, 5, 6];
+
+            cycles.forEach(c => {
+                let totalMinutesToAdd = (c * 90);
+                let wakeTime = new Date(startSnooze.getTime() + totalMinutesToAdd * 60000);
+                wakeTimes.push({ h: wakeTime.getHours(), m: wakeTime.getMinutes() });
+            });
+
+            resultsHeadline.textContent = "If you fall asleep right now, the best time to wake up is:";
+
+            generatedTimesDiv.innerHTML =
+                createTimeRowMarkup(wakeTimes[0].h, wakeTimes[0].m, true) +
+                createTimeRowMarkup(wakeTimes[1].h, wakeTimes[1].m, true) +
+                createTimeRowMarkup(wakeTimes[2].h, wakeTimes[2].m, true) +
+                createTimeRowMarkup(wakeTimes[3].h, wakeTimes[3].m, true) +
+                createTimeRowMarkup(wakeTimes[4].h, wakeTimes[4].m, true) +
+                createTimeRowMarkup(wakeTimes[5].h, wakeTimes[5].m, false);
+
+            conditionalBottomContent.innerHTML =
+                '<div class="remember-heading">Remember:</div>' +
+                '<ul class="remember-list">' +
+                    '<li>If you wake up at one of these times, you\'ll rise in between <strong>90-minute sleep cycles</strong> - so you\'ll feel more refreshed.</li>' +
+                    '<li>This Sleep Calculator assumes it takes the average person about <strong>14 minutes</strong> to fall asleep before the first sleep cycle begins.</li>' +
+                    '<li>Each complete sleep cycle lasts around <strong>90 minutes including light sleep, deep sleep, and REM sleep.</strong></li>' +
+                    '<li>For the best chance of waking up refreshed, aim to wake at the end of a complete sleep cycle rather than in the middle of one.</li>' +
+                    '<li>If possible, choose one of the later wake-up times to allow your body to complete <strong>five or six full sleep cycles</strong>, which is generally recommended for most adults.</li>' +
+                '</ul>';
+
+            navigateTo('results');
+        }
+
+        function updateTabTitle() {
+            var currentTime = new Date().toLocaleTimeString();
+            document.title = "Time: " + currentTime;
+        }
+        setInterval(updateTabTitle, 1000);
+    </script>
+</body>
+</html>
